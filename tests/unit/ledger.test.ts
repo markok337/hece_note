@@ -116,9 +116,10 @@ describe("카드 등록 검사", () => {
     expect(parseSender("12", []).ok).toBe(false);
   });
 
-  it("카드 이름은 비었거나 겹치거나 '현금'이면 받지 않는다", () => {
+  it("카드 이름은 같아도 다른 발신번호로 등록할 수 있다", () => {
     expect(validateCardName(" ", [])).not.toBeNull();
-    expect(validateCardName("신한", [card("신한", "111")])).not.toBeNull();
+    expect(validateCardName("신한", [card("신한", "111")])).toBeNull();
+    expect(parseSender("222", [card("신한", "111")]).ok).toBe(true);
     expect(validateCardName(CASH, [])).not.toBeNull();
     expect(validateCardName("국민", [card("신한", "111")])).toBeNull();
   });

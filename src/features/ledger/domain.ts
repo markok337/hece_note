@@ -152,11 +152,11 @@ export function validateCategoryName(raw: string, existing: readonly string[]): 
   return null;
 }
 
-export function validateCardName(raw: string, existing: readonly Card[]): string | null {
+export function validateCardName(raw: string, _existing: readonly Card[]): string | null {
   const name = raw.trim();
   if (name === "") return "카드 이름을 적는다.";
   if (name.length > CARD_NAME_MAX) return `카드 이름은 ${CARD_NAME_MAX}자까지 쓴다.`;
-  if (name === CASH || existing.some((card) => card.name === name)) return "이미 있는 이름이다.";
+  if (name === CASH) return "현금은 카드 이름으로 쓸 수 없다.";
   return null;
 }
 
