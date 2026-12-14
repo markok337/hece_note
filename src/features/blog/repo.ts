@@ -5,13 +5,13 @@ import type { BlogDay, CategoryRule } from "./domain";
 import { fetchAllPages } from "../../core/paging";
 import { supabase } from "../../supabase";
 
-const DAY_COLUMNS = "day, category, assignee, topic, photo, writing, editing, related, reserved";
+const DAY_COLUMNS = "day, category, assignee, topic, photo, writing, editing, related, reserved, video";
 const RULE_COLUMNS = "effective_from, anchor_day, cycle";
 
 /** 서버 행에서 앱이 쓰는 컬럼만 남긴다. 실시간 알림에는 user_id 같은 컬럼이 섞여 온다. */
 export function pickDay(row: BlogDay): BlogDay {
-  const { day, category, assignee, topic, photo, writing, editing, related, reserved } = row;
-  return { day, category, assignee, topic, photo, writing, editing, related, reserved };
+  const { day, category, assignee, topic, photo, writing, editing, related, reserved, video } = row;
+  return { day, category, assignee, topic, photo, writing, editing, related, reserved, video };
 }
 
 function client() {

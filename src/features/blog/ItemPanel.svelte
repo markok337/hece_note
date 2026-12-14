@@ -31,7 +31,6 @@
 
   // 주제는 입력 중에는 내 화면에만 두고, 입력을 마칠 때 저장한다.
   let topicDraft = $state("");
-  let moveTarget = $state("");
 
   // 다른 기기에서 주제가 바뀌었으면 입력 중이 아닐 때 따라간다.
   $effect(() => {
@@ -74,10 +73,6 @@
     void blog.patch(day, { [key]: !item[key] });
   }
 
-  async function moveTo(): Promise<void> {
-    if (!moveTarget) return;
-    if (await blog.move(day, moveTarget)) notice.say("ok", `${moveTarget}(으)로 옮겼다.`);
-  }
 </script>
 
 <section class="panel">
@@ -146,12 +141,12 @@
         {/each}
       </div>
 
-      <div class="field move">
-        <span class="label">다른 날짜로 이동</span>
-        <div class="row">
-          <input type="date" bind:value={moveTarget} />
-          <button type="button" class="sub" disabled={!moveTarget} onclick={moveTo}>옮기기</button>
-        </div>
+      <div class="video">
+        <button type="button" class="check" class:on={item.video} aria-pressed={item.video}
+          onclick={() => void blog.patch(day, { video: !item.video })}>
+          <span class="box">{item.video ? "✓" : ""}</span>
+          영상 편집
+        </button>
       </div>
     </div>
   </div>
@@ -207,11 +202,9 @@
   }
   .check.on .box { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 
-  .move { padding-top: 8px; border-top: 1px solid var(--line); }
-  .row input { padding: 9px 10px; }
-  .row button { padding: 9px 14px; }
+  .video { padding-top: 8px; border-top: 1px solid var(--line); }
+  .video .check { width: 100%; }
   .panel :global(input) { padding: 9px 10px; }
-  .row { display: flex; gap: 8px; }
 
   /* 낮은 화면(폰을 가로로 눕힌 경우 등)에서는 두 열로 나눠 세로 길이를 줄인다.
      위의 일반 규칙을 덮어써야 하니 반드시 스타일의 맨 뒤에 둔다. */
@@ -222,7 +215,7 @@
     h2 { font-size: 1rem; }
     /* 세로가 아주 모자라니 항목 안쪽 여백을 더 줄인다. */
     .check { padding: 6px 8px; font-size: 0.9rem; }
-    select, .seg button, .panel :global(input), .row button { padding-top: 6px; padding-bottom: 6px; }
-    .move { padding-top: 6px; }
+    select, .seg button, .panel :global(input) { padding-top: 6px; padding-bottom: 6px; }
+    .video { padding-top: 6px; }
   }
 </style>

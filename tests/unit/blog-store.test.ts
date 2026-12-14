@@ -20,7 +20,7 @@ const RULE: CategoryRule = {
 };
 
 function row(day: string, extra: Partial<BlogDay> = {}): BlogDay {
-  return { day, category: "뷰티", assignee: "행이", topic: "기존 주제", photo: true, writing: false, editing: false, related: false, reserved: false, ...extra };
+  return { day, category: "뷰티", assignee: "행이", topic: "기존 주제", photo: true, writing: false, editing: false, related: false, reserved: false, video: false, ...extra };
 }
 
 /** 나중에 직접 풀어 줄 수 있는 약속. */

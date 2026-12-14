@@ -219,6 +219,7 @@
     const parts = [`${m}월 ${d}일`, view.category];
     if (view.assignee) parts.push(`담당 ${view.assignee}`);
     if (view.topic) parts.push(`주제 ${view.topic}`);
+    if (view.video) parts.push("영상 편집 체크");
     if (color === "gray") parts.push("예약 완료");
     const item = blog.stored(day);
     const step = item ? nextStep(item) : null;
@@ -267,7 +268,7 @@
           onclick={() => onClick(day)}
           oncontextmenu={(e) => e.preventDefault()}
         >
-          <span class="num">{parseYmd(day).day}</span>
+          <span class="date-line"><span class="num">{parseYmd(day).day}</span>{#if item?.video}<span class="video-tag">영상</span>{/if}</span>
           {#if colorLabel(color)}<span class="badge">{colorLabel(color)}</span>{/if}
           <span class="cat">{wrapCategory(view.category)}</span>
           {#if view.topic}<span class="topic">{view.topic}</span>{/if}
@@ -357,6 +358,8 @@
   .cell.drop-no { border-color: var(--danger); }
 
   .num { font-weight: 700; font-size: 0.8rem; }
+  .date-line { display: flex; align-items: center; gap: 3px; min-width: 0; }
+  .video-tag { padding: 1px 3px; border-radius: 3px; background: var(--step-bg); color: var(--step-text); font-size: 0.62rem; font-weight: 700; line-height: 1.2; }
   .badge {
     position: absolute;
     top: 3px;
@@ -364,6 +367,7 @@
     font-size: 0.65rem;
     font-weight: 700;
   }
+  .cell:has(.video-tag) .badge { position: static; align-self: flex-end; }
   /* 분야·주제 글자 크기는 칸의 가로·세로에 맞춰 스크립트가 --cal-font 로 정한다(domain/cell-font.ts).
      아직 재기 전이거나 값을 못 얻으면 칸 안쪽 폭의 1/6(한글 6글자)로 대신한다. */
   .cat, .topic { font-size: var(--cal-font, min(calc(100cqw / var(--chars-per-line)), 1.5rem)); }

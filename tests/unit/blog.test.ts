@@ -63,6 +63,9 @@ describe("defaultCategory", () => {
 });
 
 describe("validate", () => {
+  it("영상 편집은 진행 상태와 관계없이 체크할 수 있다", () => {
+    expect(validate(day({ video: true }))).toBeNull();
+  });
   it("담당 없이 주제만 있으면 거부한다", () => {
     expect(validate(day({ topic: "김치찌개" }))).not.toBeNull();
   });
@@ -150,6 +153,12 @@ describe("moveBlock / applyMove", () => {
   it("내용이 없는 날은 옮길 수 없다", () => {
     expect(moveBlock(day())).not.toBeNull();
     expect(moveBlock(null)).not.toBeNull();
+  });
+
+  it("영상 편집만 체크한 날도 이동하고 상태를 유지한다", () => {
+    const source = day({ video: true });
+    expect(moveBlock(source)).toBeNull();
+    expect(applyMove(source, "2026-11-12", null).moved.video).toBe(true);
   });
 
   it("내용 있는 날짜는 이동할 수 있다", () => {

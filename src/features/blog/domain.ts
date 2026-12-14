@@ -31,6 +31,7 @@ export interface BlogDay {
   editing: boolean;
   related: boolean;
   reserved: boolean;
+  video: boolean;
 }
 
 export interface CategoryRule {
@@ -67,12 +68,13 @@ export function emptyDay(day: string, category: Category): BlogDay {
     editing: false,
     related: false,
     reserved: false,
+    video: false,
   };
 }
 
 /** 담당·주제·체크가 하나라도 있으면 "내용 있는 날"이다. */
 export function hasContent(item: BlogDay): boolean {
-  return item.assignee !== null || item.topic !== null || CHECKS.some((key) => item[key]);
+  return item.assignee !== null || item.topic !== null || item.video || CHECKS.some((key) => item[key]);
 }
 
 /** 잠금 규칙을 어기면 이유를, 지키면 null을 돌려준다. DB 제약과 같은 내용이다. */
