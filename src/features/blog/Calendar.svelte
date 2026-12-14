@@ -359,7 +359,20 @@
 
   .num { font-weight: 700; font-size: 0.8rem; }
   .date-line { display: flex; align-items: center; gap: 3px; min-width: 0; }
-  .video-tag { color: var(--step-text); font-size: 0.68rem; font-weight: 700; line-height: 1; }
+  .video-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex: none;
+    border-radius: 3px;
+    background: #000;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+  }
   .badge {
     position: absolute;
     top: 3px;
