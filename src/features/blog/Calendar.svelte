@@ -367,7 +367,7 @@
     font-size: 0.65rem;
     font-weight: 700;
   }
-  .cell:has(.video-tag) .badge { position: static; align-self: flex-end; }
+  .cell:has(.video-tag) .badge { top: 20px; }
   /* 분야·주제 글자 크기는 칸의 가로·세로에 맞춰 스크립트가 --cal-font 로 정한다(domain/cell-font.ts).
      아직 재기 전이거나 값을 못 얻으면 칸 안쪽 폭의 1/6(한글 6글자)로 대신한다. */
   .cat, .topic { font-size: var(--cal-font, min(calc(100cqw / var(--chars-per-line)), 1.5rem)); }
